@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tin học 12 – Ôn tập HTML: Sơ đồ tư duy và trắc nghiệm</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--tx:#14231c;--mu:#5b6b62;--ln:#d5ded8;--ac:#0b6e4f;--ok:#14803c;--okb:#dff3e6;--no:#b42318;--nob:#fde7e4}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1713;--card:#17231d;--tx:#e8f1ec;--mu:#9bb0a5;--ln:#2a3b32;--ac:#4cc59a;--ok:#5fd28a;--okb:#16372a;--no:#ff8a7d;--nob:#40201c}}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif;padding:0 14px 40px}
+main{max-width:720px;margin:0 auto}
+h1{font:700 1.5rem/1.25 Georgia,"Times New Roman",serif;margin:20px 0 4px}
+.sub{color:var(--mu);margin:0 0 14px;font-size:.95rem}
+.tabs{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.tabs button{flex:1;padding:11px;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:10px;font:600 1rem inherit;font-family:inherit}
+.tabs button[aria-selected=true]{background:var(--ac);color:#fff;border-color:var(--ac)}
+@media(prefers-color-scheme:dark){.tabs button[aria-selected=true]{color:#06231a}}
+section[hidden]{display:none}
+.root{background:var(--ac);color:#fff;text-align:center;font:700 1.15rem Georgia,serif;padding:14px;border-radius:14px;margin:8px 0 0;position:relative}
+@media(prefers-color-scheme:dark){.root{color:#06231a}}
+.tools{display:flex;justify-content:flex-end;margin:10px 0 0}
+.tools button{border:0;background:none;color:var(--ac);font:600 .9rem inherit;font-family:inherit;padding:6px}
+.trunk{border-left:3px solid var(--ln);margin-left:22px;padding:8px 0 0 0}
+details.br{margin:0 0 10px 0;position:relative;padding-left:20px}
+details.br::before{content:"";position:absolute;left:0;top:24px;width:20px;border-top:3px solid var(--c)}
+details.br>summary{list-style:none;cursor:pointer;background:var(--c);color:#fff;font-weight:700;padding:12px 14px;border-radius:12px}
+details.br>summary::-webkit-details-marker{display:none}
+details.br>summary::after{content:"+";float:right;font-size:1.3rem;line-height:1}
+details.br[open]>summary::after{content:"–"}
+.kids{border-left:3px solid var(--c);margin:6px 0 0 14px;padding-left:10px}
+.kid{background:var(--card);border:1px solid var(--ln);border-left:5px solid var(--c);border-radius:10px;padding:8px 12px;margin:0 0 8px}
+.kid b{display:block}
+.kid ul{margin:4px 0 0;padding-left:18px;color:var(--mu);font-size:.93rem}
+.kid li{margin:2px 0}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.bar{height:6px;background:var(--ln);border-radius:4px;overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--ac);transition:width .25s}
+.meta{display:flex;justify-content:space-between;color:var(--mu);font-size:.9rem}
+.q{font:600 1.1rem/1.45 Georgia,serif;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:12px 14px;border:1.5px solid var(--ln);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;font-family:inherit}
+.opt.ok{border-color:var(--ok);background:var(--okb)}
+.opt.no{border-color:var(--no);background:var(--nob)}
+.exp{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin:10px 0;color:var(--mu);font-size:.95rem}
+.go{display:block;width:100%;padding:13px;border:0;border-radius:10px;background:var(--ac);color:#fff;font:700 1rem inherit;font-family:inherit;margin-top:6px}
+@media(prefers-color-scheme:dark){.go{color:#06231a}}
+.big{font:700 3rem Georgia,serif;text-align:center;margin:20px 0 0}
+.c{text-align:center;color:var(--mu)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Tin học 12 – HTML</h1>
+<p class="sub">Ôn tập Bài 8 đến Bài 11: sơ đồ tư duy và trắc nghiệm.</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="mm">Sơ đồ tư duy</button>
+<button role="tab" aria-selected="false" data-t="qz">Trắc nghiệm</button>
+</div>
+
+<section id="mm">
+<div class="root">HTML: định dạng và nội dung trang web</div>
+<div class="tools"><button id="all">Mở tất cả</button><button id="none">Thu gọn</button></div>
+<div class="trunk" id="tree"></div>
+</section>
+
+<section id="qz" hidden></section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+function h(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+
+/* ---------- Sơ đồ tư duy ---------- */
+const MM=[
+{t:"Bài 8. Định dạng văn bản",c:"#c2410c",k:[
+["Thuộc tính thẻ",['Cú pháp: tên_thuộc_tính="giá trị"','Nằm trong thẻ bắt đầu, cách nhau bằng dấu cách','Hay dùng nhất: style (màu, phông, cỡ chữ, viền, lề...)']],
+["Tiêu đề: <h1> đến <h6>",["6 mức, <h1> là tiêu đề chính","Trình duyệt và công cụ tìm kiếm dùng để nhận ra cấu trúc trang"]],
+["Đoạn và khối",["<p>: đoạn văn, có khoảng trống trước và sau","<div>: khối, bắt đầu dòng mới","<span>: khối nhỏ, nằm cùng dòng","<br>: xuống dòng; <hr>: đường kẻ ngang"]],
+["Kiểu chữ",["<strong>/<b>: đậm; <em>/<i>: nghiêng","<u>: gạch chân; <mark>: đánh dấu","<small>: giảm cỡ chữ; <sup>/<sub>: chỉ số trên/dưới","<del>: gạch ngang chữ (đánh dấu xoá)"]],
+["Phông chữ (style)",["Màu: style=\"color:màu\"","Phông: style=\"font-family:tên phông\"","Cỡ: style=\"font-size:cỡ\" (px, mm, cm, small, large...)","Nhiều định dạng: ngăn cách bằng dấu ;"]]]},
+{t:"Bài 9. Danh sách, bảng",c:"#1d4ed8",k:[
+["Danh sách có thứ tự <ol>",["Mỗi mục nằm trong <li>","type: \"1\", \"A\", \"a\", \"I\", \"i\"","start: giá trị số bắt đầu"]],
+["Danh sách không thứ tự <ul>",["style=\"list-style-type:...\"","Giá trị: disc, circle, square, none"]],
+["Danh sách mô tả <dl>",["<dt>: tên mục","<dd>: mô tả của mục","Danh sách có thể lồng nhau trong cặp <li>"]],
+["Bảng",["<table>: bảng; <tr>: hàng","<td>: ô dữ liệu; <th>: ô tiêu đề","<caption>: tiêu đề bảng (ngay sau <table>)"]],
+["Định dạng bảng",["Khung: style=\"border:độ dày kiểu [màu]\" (solid, dotted, double, none)","Kích thước: width, height theo % hoặc px (nên dùng %)","Gộp ô: rowspan (hàng), colspan (cột)"]]]},
+{t:"Bài 10. Tạo liên kết",c:"#7e22ce",k:[
+["Siêu văn bản và siêu liên kết",["Siêu văn bản chứa văn bản, hình, âm thanh và siêu liên kết","Siêu liên kết (liên kết) là tham chiếu tới siêu văn bản khác"]],
+["Thẻ <a>",['<a href="URL">Nội dung</a>',"href cung cấp địa chỉ trang hoặc tài nguyên","URL đặt trong dấu nháy kép"]],
+["Đường dẫn tuyệt đối",["Có giao thức (http:// hoặc https://) và tên miền","Dùng khi liên kết tới trang ngoài (liên kết ngoài)"]],
+["Đường dẫn tương đối",["Không có giao thức, không có tên miền","Chỉ cần tên đường dẫn, tính từ vị trí tài liệu hiện tại","Dùng cho liên kết trong cùng website"]],
+["Liên kết trong website",["Cùng thư mục: href=\"thong_tin.html\"","Thư mục con: href=\"bai_tap/bai_tap_1.html\"","Nhiều cấp: bai_tap/on_tap/bai_tap_on_tap.html","Lên thư mục cha: dùng ../ (mỗi ../ là lên một mức)"]]]},
+{t:"Bài 11. Đa phương tiện, iframe",c:"#0f766e",k:[
+["Ảnh <img> (thẻ đơn)",["src: đường dẫn ảnh (bắt buộc)","alt: văn bản thay thế khi ảnh lỗi","width, height: kích thước theo pixel; chỉ đặt một thì chiều kia tự theo tỉ lệ","Định dạng: PNG, JPEG, GIF, WebP; nên dùng đường dẫn tương đối"]],
+["Video <video>",["Định dạng phổ biến: mp4, webm","src, width, height","controls: hiện nút điều khiển","autoplay: tự chạy (Chrome thường cần muted)","poster: ảnh hiển thị trước khi chạy"]],
+["Âm thanh <audio>",["Định dạng: mp3, wav, ogg","Không có width, height, poster"]],
+["Nhiều định dạng: <source>",["Đặt trong <video> hoặc <audio>","Trình duyệt tự chọn tệp mà nó hỗ trợ"]],
+["Khung nội tuyến <iframe>",["Chèn trang hoặc tài nguyên web vào trang khác","src, width, height","Hay dùng với YouTube, Google Maps","Kết hợp thẻ <a> và thuộc tính target để mở liên kết trong khung"]]]}
+];
+const tree=$('#tree');
+MM.forEach(b=>{
+ const d=h('details','br');d.style.setProperty('--c',b.c);
+ d.append(h('summary','',b.t));
+ const w=h('div','kids');
+ b.k.forEach(([n,l])=>{const k=h('div','kid');k.append(h('b','',n));const u=h('ul');l.forEach(x=>u.append(h('li','',x)));k.append(u);w.append(k)});
+ d.append(w);tree.append(d);
+});
+$('#all').onclick=()=>tree.querySelectorAll('details').forEach(d=>d.open=true);
+$('#none').onclick=()=>tree.querySelectorAll('details').forEach(d=>d.open=false);
+
+/* ---------- Trắc nghiệm ---------- */
+// [bài, câu hỏi, các đáp án, chỉ số đáp án đúng, giải thích]
+const Q=[
+[8,"Thẻ nào dùng cho tiêu đề chính hay tiêu đề chung của cả văn bản?",["<h6>","<h1>","<p>","<div>"],1,"<h1> là mức cao nhất; các mức thấp hơn dùng <h2> đến <h6>."],
+[8,"Cú pháp nào xác định thuộc tính của thẻ đúng?",["tên_thuộc_tính:\"giá trị\"","tên_thuộc_tính=\"giá trị\"","[tên_thuộc_tính]=giá trị","tên_thuộc_tính(giá trị)"],1,"Thuộc tính viết dạng tên_thuộc_tính=\"giá trị\" trong thẻ bắt đầu."],
+[8,"Thẻ nào dùng để định dạng một đoạn văn bản?",["<p>","<hx>","<span>","<hr>"],0,"Đoạn văn được định dạng bởi cặp thẻ <p>...</p>."],
+[8,"Khác biệt giữa <div> và <span> là gì?",["<div> luôn là chữ đậm","<div> bắt đầu dòng mới, <span> hiển thị trên cùng dòng","<span> bắt đầu dòng mới, <div> cùng dòng","Không có khác biệt"],1,"<div> là khối bắt đầu trên dòng mới; <span> dùng cho phạm vi nhỏ, nằm cùng dòng đang viết."],
+[8,"Muốn xuống dòng và kẻ một đường ngang, ta dùng các thẻ nào?",["<hr> và <br>","<br> và <hr>","<p> và <div>","<h1> và <h2>"],1,"<br> để xuống dòng, <hr> để tạo đường kẻ ngang."],
+[8,"Thẻ nào KHÔNG làm chữ đậm?",["<strong>","<b>","<em>","Cả A và B đều làm chữ đậm"],2,"<em> làm chữ nghiêng, còn <strong> và <b> là chữ đậm."],
+[8,"Thẻ nào dùng để đánh dấu (highlight) chữ?",["<mark>","<small>","<sup>","<del>"],0,"<mark> tô nền nổi bật cho phần chữ được đánh dấu."],
+[8,"Muốn gạch ngang giữa chữ (đánh dấu xoá) dùng thẻ nào?",["<u>","<del>","<sub>","<mark>"],1,"<del> hiển thị chữ có nét gạch giữa."],
+[8,"Đoạn mã nào đặt màu chữ đỏ đúng?",["<p style=\"color:red\">Nội dung</p>","<p color=\"red\">Nội dung</p>","<p style=\"red\">Nội dung</p>","<p style=\"font-color=red\">Nội dung</p>"],0,"Dùng thuộc tính style với color:màu."],
+[8,"Khi đặt nhiều định dạng phông cùng lúc trong style, các cặp tên:giá trị được ngăn cách bằng gì?",["Dấu phẩy","Dấu cách","Dấu chấm phẩy ;","Dấu gạch ngang"],2,"Các cặp được ngăn cách bởi dấu \";\"."],
+[9,"Thẻ nào tạo danh sách có thứ tự?",["<ul>","<ol>","<dl>","<li>"],1,"<ol> là danh sách có thứ tự; mỗi mục là <li>."],
+[9,"<ol type=\"i\"> đánh số các mục theo kiểu nào?",["1, 2, 3","a, b, c","i, ii, iii (số La Mã thường)","A, B, C"],2,"Giá trị \"i\" cho số La Mã chữ thường."],
+[9,"Để danh sách <ul> dùng ký tự đầu dòng là hình vuông, ta đặt gì?",["list-style-type:square","type=\"square\"","bullet:square","list-type:box"],0,"style=\"list-style-type:square\"; các giá trị: disc, circle, square, none."],
+[9,"Danh sách mô tả dùng bộ thẻ nào?",["<ol>, <ul>, <li>","<dl>, <dt>, <dd>","<table>, <tr>, <td>","<p>, <div>, <span>"],1,"<dl> bao danh sách, <dt> là tên mục, <dd> là mô tả."],
+[9,"Thẻ nào tạo ô tiêu đề trong bảng?",["<td>","<tr>","<th>","<caption>"],2,"<th> là ô tiêu đề, <td> là ô dữ liệu."],
+[9,"Muốn thêm tiêu đề cho cả bảng, dùng thẻ <caption> đặt ở đâu?",["Cuối bảng","Ngay sau thẻ <table> và trước thẻ <tr> đầu tiên","Bên trong thẻ <td>","Trước thẻ <table>"],1,"<caption> đặt ngay sau <table>, trước <tr> đầu tiên."],
+[9,"Thuộc tính nào dùng để gộp ô theo cột?",["rowspan","colspan","width","border"],1,"colspan gộp cột, rowspan gộp hàng."],
+[10,"Thẻ nào dùng để tạo liên kết trong HTML?",["<link>","<a>","<href>","<url>"],1,"Liên kết dùng thẻ <a> với thuộc tính href."],
+[10,"Thuộc tính href có tác dụng gì?",["Đặt màu cho liên kết","Cung cấp địa chỉ trang web hay tài nguyên được liên kết tới","Đặt kích thước chữ","Chèn ảnh"],1,"href cung cấp địa chỉ (URL) của tài liệu được liên kết."],
+[10,"Đường dẫn nào là đường dẫn tuyệt đối?",["bai_tap/bai_tap_1.html","https://www.nxbgd.vn/","../index.html","thong_tin.html"],1,"Đường dẫn tuyệt đối có giao thức (http:// hoặc https://) và tên miền."],
+[10,"Đang ở index.html, muốn liên kết tới bai_tap_1.html trong thư mục bai_tap (cùng cấp với index.html), href đúng là?",["bai_tap_1.html","bai_tap/bai_tap_1.html","../bai_tap_1.html","/bai_tap_1.html/bai_tap"],1,"Thư mục và tệp cách nhau bởi dấu \"/\"."],
+[10,"Ký hiệu \"../\" trong đường dẫn tương đối có nghĩa là gì?",["Vào thư mục con","Quay về thư mục ở mức trên một cấp","Về trang chủ web","Mở trang web ngoài"],1,"Mỗi \"../\" là quay trở lại một mức thư mục cha."],
+[11,"Thẻ <img> chèn ảnh có đặc điểm nào?",["Là thẻ cặp <img></img>","Là thẻ đơn","Chỉ dùng cho ảnh .jpg","Chỉ dùng trong <p>"],1,"<img> là thẻ đơn và dùng được cho nhiều định dạng như PNG, JPEG, GIF, WebP."],
+[11,"Thuộc tính nào của <img> bắt buộc để chỉ đường dẫn tới tệp ảnh?",["alt","src","width","href"],1,"src là thuộc tính bắt buộc; alt nên dùng kèm."],
+[11,"Thuộc tính alt của <img> dùng để làm gì?",["Đổi màu ảnh","Cung cấp văn bản thay thế khi ảnh bị lỗi và giúp mô tả ảnh","Đặt chiều rộng ảnh","Bật tự động phát"],1,"alt hiển thị khi ảnh không tải được và giúp người đọc hiểu nội dung ảnh."],
+[11,"Nếu chỉ đặt width cho ảnh mà không đặt height thì sao?",["Ảnh bị ẩn","Chiều cao được tính theo tỉ lệ ảnh gốc","Ảnh bị méo","Báo lỗi"],1,"Chiều còn lại được tính toán để giữ đúng tỉ lệ của ảnh gốc."],
+[11,"Thuộc tính nào của <video> hiển thị các nút phát, tạm dừng, âm lượng?",["controls","autoplay","poster","muted"],0,"controls là thuộc tính boolean, không cần giá trị."],
+[11,"Thuộc tính poster của <video> dùng để làm gì?",["Cho video chạy ngay","Cung cấp ảnh hiển thị khi chưa chạy video","Tắt tiếng","Đặt chiều cao"],1,"poster chỉ đường dẫn ảnh hiển thị trước khi video chạy."],
+[11,"Hai định dạng video phổ biến nhất được nhắc trong sách là?",["mp3 và wav","mp4 và webm","png và gif","ogg và wav"],1,"Video: mp4, webm. Âm thanh: mp3, wav, ogg."],
+[11,"Thẻ nào dùng để tạo khung nội tuyến, chèn trang web này vào trang web khác?",["<frame>","<iframe>","<embed>","<window>"],1,"<iframe> có các thuộc tính src, width, height."],
+[11,"Thẻ <audio> KHÔNG có các thuộc tính nào?",["controls và src","width, height và poster","autoplay","Không thiếu thuộc tính nào"],1,"Thẻ <audio> không có width, height và poster."]
+];
+const LB={8:"Bài 8",9:"Bài 9",10:"Bài 10",11:"Bài 11"};
+const box=$('#qz');
+let qs,i,sc,locked;
+function pick(f){qs=(f?Q.filter(q=>q[0]==f):[...Q]).sort(()=>Math.random()-.5);i=0;sc=0;show()}
+function menu(){
+ box.textContent='';
+ box.append(h('p','sub',Q.length+" câu hỏi, có giải thích sau mỗi câu. Chọn phạm vi ôn:"));
+ [["Tất cả các bài",0],["Bài 8: Định dạng văn bản",8],["Bài 9: Danh sách, bảng",9],["Bài 10: Tạo liên kết",10],["Bài 11: Đa phương tiện, iframe",11]].forEach(([t,f])=>{
+  const b=h('button','opt',t+(f?" ("+Q.filter(q=>q[0]==f).length+" câu)":""));b.onclick=()=>pick(f);box.append(b)});
+}
+function show(){
+ box.textContent='';
+ if(i>=qs.length){
+  const p=Math.round(sc/qs.length*100);
+  box.append(h('div','big',sc+"/"+qs.length));
+  box.append(h('p','c',p>=80?"Rất tốt! Bạn nắm vững phần này.":p>=50?"Khá ổn. Xem lại sơ đồ tư duy rồi làm lại nhé.":"Cần ôn thêm. Xem lại sơ đồ tư duy rồi thử lại."));
+  const a=h('button','go','Làm lại');a.onclick=()=>pick(0);box.append(a);
+  const m=h('button','opt','Chọn bài khác');m.onclick=menu;box.append(m);return;
+ }
+ const q=qs[i];locked=false;
+ const meta=h('div','meta');meta.append(h('span','',LB[q[0]]),h('span','','Câu '+(i+1)+'/'+qs.length));
+ const bar=h('div','bar');const f=h('i');f.style.width=(i/qs.length*100)+'%';bar.append(f);
+ box.append(meta,bar,h('p','q',q[1]));
+ const exp=h('div','exp');exp.hidden=true;
+ const nx=h('button','go',i==qs.length-1?'Xem kết quả':'Câu tiếp theo');nx.hidden=true;nx.onclick=()=>{i++;show();scrollTo(0,0)};
+ q[2].forEach((t,j)=>{
+  const b=h('button','opt',String.fromCharCode(65+j)+'. '+t);
+  b.onclick=()=>{
+   if(locked)return;locked=true;
+   const bs=box.querySelectorAll('.opt');bs[q[3]].classList.add('ok');
+   if(j==q[3])sc++;else b.classList.add('no');
+   exp.textContent=(j==q[3]?'Đúng. ':'Chưa đúng. ')+q[4];exp.hidden=false;nx.hidden=false;
+  };
+  box.append(b);
+ });
+ box.append(exp,nx);
+}
+menu();
+
+/* ---------- Tab ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x==b));
+ $('#mm').hidden=b.dataset.t!='mm';$('#qz').hidden=b.dataset.t!='qz';
+});
+</script>
+</body>
+</html>
